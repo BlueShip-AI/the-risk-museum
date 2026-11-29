@@ -1959,14 +1959,6 @@
    "tested": "2026-11-05"
   },
   {
-   "claim": "Crowded-exit risk: stocks with high hedge-fund ownership overlap (13F-derived, point-in-time by filing date) underperform specifically during vol-spike windows \u2014 the pod-liquidation cascade priced as a conditional factor (Young&Calculated pod-contagion mechanism; Patterson/DESCO lenses as priors)",
-   "stage": "validation",
-   "reason": "comovement diff +0.005 (t=2.20), stress spread -106bps (t=-2.65, n=15) \u2014 neither claim clears the deflated stressed bar",
-   "status": "rejected",
-   "about": "Bets that stocks owned by the same many hedge funds get hit hardest when those funds all rush the exit at once.",
-   "tested": "2026-11-04"
-  },
-  {
    "claim": "BRAIN candidate: group_rank(ts_zscore(debt_issuance_proceeds, 250), subindustry)",
    "stage": "brain-checks",
    "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
@@ -3249,7 +3241,7 @@
   {
    "claim": "H2 earnings_window (Martineau control): the filed YoY change in quarterly net income scored against the firm's own 8-quarter history, entered at the 10-Q/10-K filed date plus one day, predicts the next 21 trading days of abnormal return in large caps at house costs.",
    "stage": "validation",
-   "reason": "gate: Newey-West t=-1.16 < 2.96 (base 2.5, family n=4); bootstrap P(Sharpe<=0)=0.8822 > 0.0125 (base 0.05, family n=4); margin-of-safety rerun (gross halved, costs doubled) t=-2.77 < 2.5 \u2014 edge has no buffer; in-sample Sharpe -0.47 <= 0; profitable in only 0/3 regimes (need >= 2) \u2014 regime timing, not alpha; residual alpha t=-1.71 < 2.0 \u2014 returns are explained by known factors; residual alpha is negative (-3.07%/yr) (expected; family control); legs carry opposite-signed means (exhibit for H4, not a pass); top-year net contribution 0.48 > 0.4",
+   "reason": "gate: Newey-West t=-1.16 < 2.96 (base 2.5, family n=4); bootstrap P(Sharpe<=0)=0.8822 > 0.0125 (base 0.05, family n=4); margin-of-safety rerun (gross halved, costs doubled) t=-2.77 < 2.5, edge has no buffer; in-sample Sharpe -0.47 <= 0; profitable in only 0/3 regimes (need >= 2), regime timing, not alpha; residual alpha t=-1.71 < 2.0, returns are explained by known factors; residual alpha is negative (-3.07%/yr) (expected; family control); legs carry opposite-signed means (exhibit for H4, not a pass); top-year net contribution 0.48 > 0.4",
    "status": "rejected",
    "about": "Buys names whose filed quarterly profit beat their own history and sells those that missed, for 21 days after the filing.",
    "tested": "2026-10-22"
@@ -3257,7 +3249,7 @@
   {
    "claim": "H1 earnings_window: in the ten trading days before a firm's projected earnings release, names whose latest filed quarterly net income rose YoY outperform names whose latest filed quarterly net income fell YoY (pre-announcement premium conditioned on the filed trend; Gao-Hu-Zhang 2025).",
    "stage": "validation",
-   "reason": "gate: Newey-West t=-0.76 < 2.96 (base 2.5, family n=4); bootstrap P(Sharpe<=0)=0.8012 > 0.0125 (base 0.05, family n=4); margin-of-safety rerun (gross halved, costs doubled) t=-4.45 < 2.5 \u2014 edge has no buffer; in-sample Sharpe -0.04 <= 0; profitable in only 1/3 regimes (need >= 2) \u2014 regime timing, not alpha; residual alpha t=-0.91 < 2.0 \u2014 returns are explained by known factors; residual alpha is negative (-1.71%/yr); long-leg-only exhibit carries the whole mean; short leg adds nothing",
+   "reason": "gate: Newey-West t=-0.76 < 2.96 (base 2.5, family n=4); bootstrap P(Sharpe<=0)=0.8012 > 0.0125 (base 0.05, family n=4); margin-of-safety rerun (gross halved, costs doubled) t=-4.45 < 2.5, edge has no buffer; in-sample Sharpe -0.04 <= 0; profitable in only 1/3 regimes (need >= 2), regime timing, not alpha; residual alpha t=-0.91 < 2.0, returns are explained by known factors; residual alpha is negative (-1.71%/yr); long-leg-only exhibit carries the whole mean; short leg adds nothing",
    "status": "rejected",
    "about": "Buys names whose last filed quarter grew and sells those that shrank, during the ten days before their next earnings date.",
    "tested": "2026-10-22"
@@ -5137,7 +5129,7 @@
   {
    "claim": "When the one-year trend in U.S. inflation is rising, the high-minus-low inflation-beta industry spread outperforms its own average, and when the trend is falling it underperforms. The demeaned regime-conditioned series clears validate() at family_n 10, the same n as T1.",
    "stage": "4",
-   "reason": "Newey-West t=0.61 < 3.23 (base 2.5, family n=10); bootstrap P(Sharpe<=0)=0.2412 > 0.005 (base 0.05, family n=10); margin-of-safety rerun (gross halved, costs doubled) t=-0.27 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 107% > 30% (IS 0.52 -> OOS -0.04) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.61 < 3.23 (base 2.5, family n=10); bootstrap P(Sharpe<=0)=0.2412 > 0.005 (base 0.05, family n=10); margin-of-safety rerun (gross halved, costs doubled) t=-0.27 < 2.5, edge has no buffer; IS/OOS degradation 107% > 30% (IS 0.52 -> OOS -0.04), overfitting signature",
    "status": "rejected",
    "about": "AQR's economic-trend inflation theme (p21) moved from asset-class timing into the U.S. industry cross-section: does a rising inflation trend favour high-inflation-beta industries beyond their unconditional spread?",
    "tested": "2026-09-30"
@@ -5145,7 +5137,7 @@
   {
    "claim": "Across Ken French's 49 U.S. industry portfolios, industries with the lowest point-in-time inflation-news beta earn higher subsequent returns than those with the highest. The low-minus-high quintile spread, rebalanced quarterly, clears validate() at family_n 10, the same n as T2.",
    "stage": "4",
-   "reason": "L1: Newey-West t=-0.74 < 3.23 (base 2.5, family n=10); bootstrap P(Sharpe<=0)=0.7570 > 0.005 (base 0.05, family n=10); margin-of-safety rerun (gross halved, costs doubled) t=-0.45 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 5776% > 30% (IS 0.04 -> OOS -2.07) \u2014 overfitting signature | L2: Newey-West t=1.31 < 3.23 (base 2.5, family n=10); bootstrap P(Sharpe<=0)=0.0738 > 0.005 (base 0.05, family n=10); margin-of-safety rerun (gross halved, costs doubled) t=0.52 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 139% > 30% (IS 1.47 -> OOS -0.57) \u2014 overfitting signature",
+   "reason": "L1: Newey-West t=-0.74 < 3.23 (base 2.5, family n=10); bootstrap P(Sharpe<=0)=0.7570 > 0.005 (base 0.05, family n=10); margin-of-safety rerun (gross halved, costs doubled) t=-0.45 < 2.5, edge has no buffer; IS/OOS degradation 5776% > 30% (IS 0.04 -> OOS -2.07), overfitting signature | L2: Newey-West t=1.31 < 3.23 (base 2.5, family n=10); bootstrap P(Sharpe<=0)=0.0738 > 0.005 (base 0.05, family n=10); margin-of-safety rerun (gross halved, costs doubled) t=0.52 < 2.5, edge has no buffer; IS/OOS degradation 139% > 30% (IS 1.47 -> OOS -0.57), overfitting signature",
    "status": "rejected",
    "about": "Is point-in-time exposure to U.S. inflation news priced across U.S. industries? If inflation surprises are bad states, industries that hedge them should earn less (AQR AT 2026 Issue 3, p6).",
    "tested": "2026-09-30"
@@ -5153,7 +5145,7 @@
   {
    "claim": "After each BLS CPI release, stocks in the top quintile of point-in-time release-day inflation beta move in the surprise's direction relative to the bottom quintile over trading days +2 to +21. The mean per-event return clears validate() at family_n 2.",
    "stage": "4",
-   "reason": "L1: Newey-West t=-1.38 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.8546 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-2.06 < 2.5 \u2014 edge has no buffer; in-sample Sharpe -1.75 <= 0 | L2: Newey-West t=1.07 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.1807 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-0.85 < 2.5 \u2014 edge has no buffer",
+   "reason": "L1: Newey-West t=-1.38 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.8546 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-2.06 < 2.5, edge has no buffer; in-sample Sharpe -1.75 <= 0 | L2: Newey-West t=1.07 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.1807 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-0.85 < 2.5, edge has no buffer",
    "status": "rejected",
    "about": "After a U.S. CPI release, do stocks with high release-day inflation beta keep moving with the inflation surprise over the next month?",
    "tested": "2026-09-30"
@@ -7305,7 +7297,7 @@
   {
    "claim": "Acquirers drift after signing definitive merger agreements: 8-K filings under Item 1.01 whose body contains a definitive merger agreement, timestamped by SEC acceptance datetime, are followed by measurable abnormal returns in the acquirer over the next 20 trading days versus the market. First look of the deal-events family, the one mechanism lane the store has never tested, using the freshly opened 8-K body vein.",
    "stage": "validation",
-   "reason": "Newey-West t=-3.07 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.9992 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-3.16 < 2.5 \u2014 edge has no buffer; in-sample Sharpe -0.40 <= 0; critic addendum (2026-08-15): what died here is a concentrated, event-type-contaminated book, not a clean measurement of acquirer drift \u2014 970 events under v1 filters (688 survive v2 fresh-signing filters), top-heavy concurrency, lifecycle recurrences allowed by the 30d dedup; fix ET cutoff, entry timing, dedup, and add concentration exhibits before this family reopens",
+   "reason": "Newey-West t=-3.07 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.9992 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-3.16 < 2.5, edge has no buffer; in-sample Sharpe -0.40 <= 0; critic addendum (2026-08-15): what died here is a concentrated, event-type-contaminated book, not a clean measurement of acquirer drift, 970 events under v1 filters (688 survive v2 fresh-signing filters), top-heavy concurrency, lifecycle recurrences allowed by the 30d dedup; fix ET cutoff, entry timing, dedup, and add concentration exhibits before this family reopens",
    "status": "rejected",
    "about": "Event set: Item 1.01 8-Ks whose body matches agreement-and-plan-of-merger, deterministic keyword filter, no model judgment. Point-in-time entry at the first close after acceptance datetime. One declared window, 20 trading days, long acquirer hedged short SPY, engine costs. Honesty: this is the ACQUIRER side only; the classic deal-spread trade needs target prices and targets delist, so the target-side study is declared blocked on the delisted-price vein, second in the constraint audit elevation order. Survivor panel biases the acquirer sample toward firms that stayed large, stated.",
    "tested": "2026-08-15"
@@ -7321,7 +7313,7 @@
   {
    "claim": "Levered ETF rebalancing pressure with REAL fund assets: scaling the forced-flow signal by SEC-reported net assets (N-PORT filings, quarterly anchors interpolated intra-quarter by fund NAV returns) instead of the v1 volume proxy isolates the Morgan Stanley QDS variable the first look never tested. Same trade rule as v1, unchanged: top-quintile pressure days, fade the sign, one day lag, engine costs. Judged at the family n=2 bar.",
    "stage": "validation",
-   "reason": "Newey-West t=0.89 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.1933 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-1.28 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 143% > 30% (IS 0.57 -> OOS -0.25) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.89 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.1933 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-1.28 < 2.5, edge has no buffer; IS/OOS degradation 143% > 30% (IS 0.57 -> OOS -0.25), overfitting signature",
    "status": "rejected",
    "about": "Data: N-PORT net assets are public quarterly from late 2019, so the sample starts there, which also bypasses the v1 cache defect of zero-volume SOXS and TECS days before 2019. Intra-quarter assets scaled by fund NAV return, ignoring flows within the quarter, a declared approximation. v1 died of cost-death on a real gross effect with the proxy shown to be a volatility filter; this look isolates the assets variable.",
    "tested": "2026-08-14"
@@ -7329,7 +7321,7 @@
   {
    "claim": "Levered ETF rebalancing pressure predicts next-day reversal in the underlying indexes. The mechanism is forced flow: funds holding L-times exposure must trade (L squared minus L) times AUM times the day's return at the close, same direction as the move, regardless of price. MS QDS: over $200bn AUM, $100bn sold June 5 to July 29 2026, ~$30bn bought on July 30 alone, 2 to 4% of US equity volume on peak days. Predictable, mechanical, and concentrated at the close: the passing lane's shape exactly.",
    "stage": "validation",
-   "reason": "Newey-West t=-0.03 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.5333 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-3.14 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 701% > 30% (IS 0.01 -> OOS -0.03) \u2014 overfitting signature [Critic addendum, 14 Aug 2026: cost-death, not no-effect. Gross +7.5%/yr (diagnostic t=2.02, IS/OOS stable) against 7.53%/yr of trading costs; breakeven one-way cost 4.96bps vs 5.0bps charged. The AUM-proxy filter added nothing beyond a plain big-move filter, so the MS QDS AUM variable remains untested; a second look must change the variable, not the costume.]",
+   "reason": "Newey-West t=-0.03 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.5333 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-3.14 < 2.5, edge has no buffer; IS/OOS degradation 701% > 30% (IS 0.01 -> OOS -0.03), overfitting signature [Critic addendum, 14 Aug 2026: cost-death, not no-effect. Gross +7.5%/yr (diagnostic t=2.02, IS/OOS stable) against 7.53%/yr of trading costs; breakeven one-way cost 4.96bps vs 5.0bps charged. The AUM-proxy filter added nothing beyond a plain big-move filter, so the MS QDS AUM variable remains untested; a second look must change the variable, not the costume.]",
    "status": "rejected",
    "about": "Needs a levered_etf_lab runner: fetch ~12 major levered/inverse ETF price and volume series via the existing Yahoo path (TQQQ SQQQ SOXL SOXS UPRO SPXU SSO SDS QLD QID TECL TECS), construct signed pressure per underlier as (L squared minus L) times AUM-proxy times daily return, test next-day reversal event-study style with the engine standard stats. v1 AUM proxy is fund dollar volume, declared as a proxy; historical AUM acquisition is the upgrade path. Index-level, few assets, so research-lane not cross-sectional. Untested family, first look.",
    "tested": "2026-08-14"
@@ -7441,7 +7433,7 @@
   {
    "claim": "Slow-spread pair-level selection: among the 200 closest formation pairs, trading only those whose spread AR(1) half-life is 10 to 60 days preserves net-of-lag convergence profit. Same book construction as the headline pair-level test, fixed anchor so slow divergences are no longer absorbed by refresh re-basing.",
    "stage": "validation",
-   "reason": "Newey-West t=-0.86 < 3.03 (base 2.5, family n=5); bootstrap P(Sharpe<=0)=0.8183 > 0.01 (base 0.05, family n=5); margin-of-safety rerun (gross halved, costs doubled) t=-1.62 < 2.5 \u2014 edge has no buffer; in-sample Sharpe -0.34 <= 0",
+   "reason": "Newey-West t=-0.86 < 3.03 (base 2.5, family n=5); bootstrap P(Sharpe<=0)=0.8183 > 0.01 (base 0.05, family n=5); margin-of-safety rerun (gross halved, costs doubled) t=-1.62 < 2.5, edge has no buffer; in-sample Sharpe -0.34 <= 0",
    "status": "rejected",
    "about": "The uncontaminated version of the slow-spread look. Judged after the headline variant, n=5 at judge time.",
    "tested": "2026-08-11"
@@ -7449,7 +7441,7 @@
   {
    "claim": "Pair-level GGR pairs trading, run faithfully on large-cap survivors: top 20 mutual min-SSD pairs, 252d formation with fixed anchor, 126d trading, open at 2 formation sigma, close on zero-cross, one-day execution lag, overlapping monthly-start books, committed-capital returns net of engine costs. The claim under test is GGR's: convergence of close twins earns an uncorrelated net return.",
    "stage": "validation",
-   "reason": "Newey-West t=-0.56 < 3.03 (base 2.5, family n=5); bootstrap P(Sharpe<=0)=0.7414 > 0.01 (base 0.05, family n=5); margin-of-safety rerun (gross halved, costs doubled) t=-1.78 < 2.5 \u2014 edge has no buffer; in-sample Sharpe -0.18 <= 0",
+   "reason": "Newey-West t=-0.56 < 3.03 (base 2.5, family n=5); bootstrap P(Sharpe<=0)=0.7414 > 0.01 (base 0.05, family n=5); margin-of-safety rerun (gross halved, costs doubled) t=-1.78 < 2.5, edge has no buffer; in-sample Sharpe -0.18 <= 0",
    "status": "rejected",
    "about": "The critic-prescribed fair test after three cross-sectional conversions died. Survivorship inflates convergence for pairs specifically, so any pass is an upper bound. Judged at the family-deflated bar, n=4 at judge time.",
    "tested": "2026-08-11"
@@ -7457,7 +7449,7 @@
   {
    "claim": "Market-residual pairs: matching twins on beta-hedged price paths (formation-window betas to the equal-weight market) removes fake twins whose divergence is a beta gap rather than a relative-value dislocation, and the residual divergence signal beats raw distance divergence.",
    "stage": "validation",
-   "reason": "Newey-West t=0.42 < 2.87 (base 2.5, family n=3); bootstrap P(Sharpe<=0)=0.3825 > 0.01667 (base 0.05, family n=3); margin-of-safety rerun (gross halved, costs doubled) t=-1.24 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 213% > 30% (IS 0.26 -> OOS -0.29) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.42 < 2.87 (base 2.5, family n=3); bootstrap P(Sharpe<=0)=0.3825 > 0.01667 (base 0.05, family n=3); margin-of-safety rerun (gross halved, costs doubled) t=-1.24 < 2.5, edge has no buffer; IS/OOS degradation 213% > 30% (IS 0.26 -> OOS -0.29), overfitting signature",
    "status": "rejected",
    "about": "Vidyamurthy common trends, one factor deep. Tests whether purifying the spread rescues the signal or whether the information is simply not there.",
    "tested": "2026-08-11",
@@ -7470,7 +7462,7 @@
   {
    "claim": "Slow-spread pairs: restricting the divergence signal to pairs whose formation spread mean-reverts with a half-life of 10 to 60 trading days preserves net-of-lag performance that fast spreads lose to execution delay. The mechanism is latency selection: a spread converging over weeks cannot be destroyed by a one-day-late fill.",
    "stage": "validation",
-   "reason": "Newey-West t=0.47 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.3692 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-0.65 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 223% > 30% (IS 0.29 -> OOS -0.35) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.47 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.3692 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-0.65 < 2.5, edge has no buffer; IS/OOS degradation 223% > 30% (IS 0.29 -> OOS -0.35), overfitting signature",
    "status": "rejected",
    "about": "The genuinely new look in the family: the one-day-delay result inverted into a selection filter. If this fails too, the daily-bar pairs lane closes with receipts.",
    "tested": "2026-08-11",
@@ -7483,7 +7475,7 @@
   {
    "claim": "Distance-pairs divergence as a cross-sectional signal: stocks trading below their formation twin outperform stocks above it (GGR 2006 rules, min-SSD twin over 252d, monthly refresh). Family control ticket: GGR's own one-day-waiting check and a 2026 full-market replication (top-5 CAGR 7.3% to 1.8% when execution waits a day) predict this dies at our built-in 1-day lag.",
    "stage": "validation",
-   "reason": "Newey-West t=0.22 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.4616 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-1.23 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 277% > 30% (IS 0.28 -> OOS -0.49) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.22 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.4616 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-1.23 < 2.5, edge has no buffer; IS/OOS degradation 277% > 30% (IS 0.28 -> OOS -0.49), overfitting signature",
    "status": "rejected",
    "about": "Baseline and control for the family, on large-cap survivors. Survivorship bias inflates convergence for pairs specifically, both twins survived by construction, so any pass here is an upper bound and must say so.",
    "tested": "2026-08-11",
@@ -7928,7 +7920,7 @@
   {
    "claim": "S&P 500 futures large-speculator net positioning (CFTC COT), lagged to its public release date, conditions forward returns of the equity panel: positioning extremes precede weaker or more volatile forward returns than neutral positioning",
    "stage": "stage4_validate",
-   "reason": "Not significant, and the return half of the claim points the WRONG WAY. L1_net_length_extreme NW t=-1.24; L2_1y_zscore NW t=-0.76; L3_wow_change NW t=-0.20 \u2014 all against a deflated bar of 2.87 (base 2.5, family n=3 from declared_looks=3). Bootstrap P(Sharpe<=0) is 0.58-0.89 against a 0.0167 bar and every margin-of-safety t is negative. Direction: the ticket predicted extremes precede WEAKER panel returns; in 3/3 looks extreme-positioning weeks earned MORE than neutral weeks (e.g. L1 26.6%/yr vs 13.1%/yr annualised), which is why the tested long-neutral/short-extreme series has a negative mean. The reverse is not claimed as an edge either: |t| never exceeds 1.24, so this is a null, not a sign flip to trade. The only part of the claim with support is the volatility half \u2014 extreme weeks run 12-21% higher panel volatility (Levene p<=0.0016, see metrics.vol_conditioning) \u2014 and a volatility regime is not a return edge and is not promotable here. Result is robust to both construction choices (naive as_of+3d alignment and fixed-0.6 weighting): no variant reaches |t|=1.3.",
+   "reason": "Not significant, and the return half of the claim points the WRONG WAY. L1_net_length_extreme NW t=-1.24; L2_1y_zscore NW t=-0.76; L3_wow_change NW t=-0.20, all against a deflated bar of 2.87 (base 2.5, family n=3 from declared_looks=3). Bootstrap P(Sharpe<=0) is 0.58-0.89 against a 0.0167 bar and every margin-of-safety t is negative. Direction: the ticket predicted extremes precede WEAKER panel returns; in 3/3 looks extreme-positioning weeks earned MORE than neutral weeks (e.g. L1 26.6%/yr vs 13.1%/yr annualised), which is why the tested long-neutral/short-extreme series has a negative mean. The reverse is not claimed as an edge either: |t| never exceeds 1.24, so this is a null, not a sign flip to trade. The only part of the claim with support is the volatility half, extreme weeks run 12-21% higher panel volatility (Levene p<=0.0016, see metrics.vol_conditioning), and a volatility regime is not a return edge and is not promotable here. Result is robust to both construction choices (naive as_of+3d alignment and fixed-0.6 weighting): no variant reaches |t|=1.3.",
    "status": "rejected",
    "about": "Asks whether how crowded the futures crowd is tells you anything about what equities do next.",
    "tested": "2026-08-03"
@@ -8136,7 +8128,7 @@
   {
    "claim": "Volatility-normalised tick size conditions short-horizon trend/reversal in US large caps (Kurth-Eisler-Rej-Bouchaud 2026 transfer): high tick-to-dollar-vol names behave like the papers large-tick tier (continuation survives), low ratio like small-tick (dead or reverting)",
    "stage": "stage4_validation",
-   "reason": "none of the 4 declared looks clears the deflated bar (best NW t=0.10 vs t_bar=2.96, family n=4); the conditioning contrast (continuation high-minus-low, ann=6.14%, NW t=3.21) clears the deflated t bar but fails: margin-of-safety rerun (gross halved, costs doubled) t=1.64 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 80% > 30% (IS 0.89 -> OOS 0.18) \u2014 overfitting signature",
+   "reason": "none of the 4 declared looks clears the deflated bar (best NW t=0.10 vs t_bar=2.96, family n=4); the conditioning contrast (continuation high-minus-low, ann=6.14%, NW t=3.21) clears the deflated t bar but fails: margin-of-safety rerun (gross halved, costs doubled) t=1.64 < 2.5, edge has no buffer; IS/OOS degradation 80% > 30% (IS 0.89 -> OOS 0.18), overfitting signature",
    "status": "rejected",
    "about": "Tests whether stocks with chunky price grids relative to their volatility trend differently from fine-grid names.",
    "tested": "2026-07-28"
@@ -8158,17 +8150,17 @@
    "tested": "2026-07-28"
   },
   {
-   "claim": "Time-varying price of risk (Adrian-Crump-Moench JFE 2015 lineage): lagged price-of-risk states (VIX level, ACM term premium, term spread) forecast the FF factor premia time-series \u2014 factor timing via priced states, not constant lambdas",
+   "claim": "Time-varying price of risk (Adrian-Crump-Moench JFE 2015 lineage): lagged price-of-risk states (VIX level, ACM term premium, term spread) forecast the FF factor premia time-series, factor timing via priced states, not constant lambdas",
    "stage": "4",
-   "reason": "Newey-West t=-0.14 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.5682 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-0.07 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 771% > 30% (IS 0.02 -> OOS -0.13) \u2014 overfitting signature",
+   "reason": "Newey-West t=-0.14 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.5682 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-0.07 < 2.5, edge has no buffer; IS/OOS degradation 771% > 30% (IS 0.02 -> OOS -0.13), overfitting signature",
    "status": "rejected",
    "about": "Tests whether the market's price of fear and the bond term premium predict WHEN the classic factor strategies pay, instead of assuming they always pay the same.",
    "tested": "2026-07-28"
   },
   {
-   "claim": "Global price of risk (Adrian-Stackman-Vogt IMF ER 2019): the US-VIX-based price of risk forecasts international equity returns (EFA/EEM) with heterogeneous loadings \u2014 US fear is a global state variable",
+   "claim": "Global price of risk (Adrian-Stackman-Vogt IMF ER 2019): the US-VIX-based price of risk forecasts international equity returns (EFA/EEM) with heterogeneous loadings, US fear is a global state variable",
    "stage": "4",
-   "reason": "No leg clears the gates (family_n=3, deflated bar t>=2.87). EFA leg is dead (NW t=0.11). EEM leg: NW t=2.19 < 2.87, stressed t=1.09, IS/OOS degradation 37%. The heterogeneity leg (EEM-EFA, the paper's core claim) clears the deflated NW bar (t=4.19) but fails the margin-of-safety rerun (stressed t=2.10 < 2.5) and shows a 62% IS/OOS Sharpe degradation (0.95 -> 0.36) \u2014 the EM loading on US fear was real in-sample (GFC era) and has decayed. Promising but unproven is a rejection.",
+   "reason": "No leg clears the gates (family_n=3, deflated bar t>=2.87). EFA leg is dead (NW t=0.11). EEM leg: NW t=2.19 < 2.87, stressed t=1.09, IS/OOS degradation 37%. The heterogeneity leg (EEM-EFA, the paper's core claim) clears the deflated NW bar (t=4.19) but fails the margin-of-safety rerun (stressed t=2.10 < 2.5) and shows a 62% IS/OOS Sharpe degradation (0.95 -> 0.36), the EM loading on US fear was real in-sample (GFC era) and has decayed. Promising but unproven is a rejection.",
    "status": "rejected",
    "about": "Tests whether American fear prices the whole world's stock markets, and whether emerging markets load on it harder than developed ones.",
    "tested": "2026-07-28"
@@ -8184,7 +8176,7 @@
   {
    "claim": "El Nino regimes (NOAA ONI index) predict relative returns of commodity-sensitive equity sectors: energy and staples names outperform the panel during El Nino phases as food and fuel inflation passes through",
    "stage": "4",
-   "reason": "Newey-West t=0.24 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.7298 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=0.12 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 117% > 30% (IS 0.43 -> OOS -0.07) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.24 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.7298 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=0.12 < 2.5, edge has no buffer; IS/OOS degradation 117% > 30% (IS 0.43 -> OOS -0.07), overfitting signature",
    "status": "rejected",
    "about": "A weather cycle with a 75-year public index and a mechanical pass-through story (crops, cooling demand, hydro shortfalls). Kin to the retired sunshine study but a different animal: seasonal-scale supply shocks, not daily mood. CIBC's own rule of thumb - normal El Nino adds ~5% to commodity inflation - is the claim I make testable in equities.",
    "tested": "2026-07-28"
@@ -8192,7 +8184,7 @@
   {
    "claim": "Housing affordability ceiling: when the US home-price-to-income ratio is stretched (top tercile), US homebuilder stocks (DHI/LEN/PHM/NVR) subsequently underperform the panel over the next 1-2 quarters as affordability caps demand",
    "stage": "4",
-   "reason": "Newey-West t=0.67 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.1873 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=0.33 < 2.5 \u2014 edge has no buffer; IS/OOS degradation 171% > 30% (IS 1.91 -> OOS -1.36) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.67 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.1873 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=0.33 < 2.5, edge has no buffer; IS/OOS degradation 171% > 30% (IS 1.91 -> OOS -1.36), overfitting signature",
    "status": "rejected",
    "about": "A global affordability map (UN Habitat via Visual Capitalist) shows the US at 4.5x income - 7th most affordable of 181 - while China sits at 34.6x. The testable US question: does a stretched domestic affordability ratio predict homebuilder underperformance? Intuitive, probably weak - a tested rejection is the likely honest outcome, and that is museum content.",
    "tested": "2026-07-28"
@@ -8200,7 +8192,7 @@
   {
    "claim": "Dividend-cut forced-selling overshoot (Manual of Ideas Table 8.1, 'dividend cancellation'): stocks cutting/suspending dividends overshoot to the downside on yield-seeker forced selling, then partially reverse over the next 1-3 months",
    "stage": "4",
-   "reason": "reversal (tradeable) leg fails the gates: margin-of-safety rerun (gross halved, costs doubled) t=1.85 < 2.5 \u2014 edge has no buffer",
+   "reason": "reversal (tradeable) leg fails the gates: margin-of-safety rerun (gross halved, costs doubled) t=1.85 < 2.5, edge has no buffer",
    "status": "rejected",
    "about": "Table 8.1 row 3: income funds forced to sell on a dividend cut may push price below fair value, creating a reversal. Testable event study; needs a dividend-action date harvest.",
    "tested": "2026-07-28"
@@ -8230,7 +8222,7 @@
    "tested": "2026-07-26"
   },
   {
-   "claim": "Concentration regime (top-10 share of dollar volume, rolling) conditions the EW-vs-CW spread and cross-sectional signal ICs \u2014 rising concentration predicts EW underperformance and IC compression (DESCO Concentration Game 2026)",
+   "claim": "Concentration regime (top-10 share of dollar volume, rolling) conditions the EW-vs-CW spread and cross-sectional signal ICs, rising concentration predicts EW underperformance and IC compression (DESCO Concentration Game 2026)",
    "stage": "pipeline",
    "reason": "Answered under the concentration_lab study: EW lags CW -3.3%/yr when the market is top-heavy vs -0.75% when broad, but the regime-timed EW/CW tilt fails (t=-0.68). Duplicate; see the concentration tombstone.",
    "status": "rejected",
@@ -8238,7 +8230,7 @@
    "tested": "2026-07-26"
   },
   {
-   "claim": "Gold conditional diversification: stock-bond correlation regime (rolling SPY/TLT) conditions gold allocation value \u2014 60/40 vs 60/35/5+GLD by SB-corr sign (DESCO Worth Its Weight)",
+   "claim": "Gold conditional diversification: stock-bond correlation regime (rolling SPY/TLT) conditions gold allocation value, 60/40 vs 60/35/5+GLD by SB-corr sign (DESCO Worth Its Weight)",
    "stage": "pipeline",
    "reason": "Answered under the gold_lab study: gold is a real conditional diversifier (19.3%/yr in positive stock-bond-correlation regimes vs 9.8%) but the regime-timed overlay fails the gates (t=-1.04). Duplicate; see the gold tombstone.",
    "status": "rejected",
@@ -8288,7 +8280,7 @@
   {
    "claim": "Regime-timed equal-weight/cap-weight tilt: lean to equal-weight when market concentration is falling, cap-weight when rising",
    "stage": "pipeline",
-   "reason": "Concentration is a real descriptive regime \u2014 EW lags CW -3.3%/yr when top-heavy vs -0.75%/yr when broad \u2014 but the regime-timed EW/CW tilt earns -1.28%/yr at NW t=-0.68 (bar 2.5), fails. A real regime, not a tradable signal; mirrors the gold result. Tested, shelved.",
+   "reason": "Concentration is a real descriptive regime, EW lags CW -3.3%/yr when top-heavy vs -0.75%/yr when broad, but the regime-timed EW/CW tilt earns -1.28%/yr at NW t=-0.68 (bar 2.5), fails. A real regime, not a tradable signal; mirrors the gold result. Tested, shelved.",
    "status": "rejected",
    "about": "market concentration / breadth regime (topical macro)",
    "tested": "2026-07-26"
@@ -8304,7 +8296,7 @@
   {
    "claim": "Short-side crowding (FINRA daily short-volume ratio) predicts large-cap cross-sectional returns, and flags stress underperformance",
    "stage": "pipeline",
-   "reason": "Free FINRA short-volume panel (2006 days x 406 names, 2017-12-29..2026-07-24). Family of 4 cross-sectional SVR signals all fail the deflated bar t>=2.96 (best |t|=2.24). Conditional risk measure is loud \u2014 most-shorted minus least-shorted = +220.4 bps/mo over 9 worst months (NW t=5.34) \u2014 but survivorship-biased (surviving squeezes, not collapses) and small-sample. A risk measure, not a signal; mirrors the 13F crowding study. Tested and shelved.",
+   "reason": "Free FINRA short-volume panel (2006 days x 406 names, 2017-12-29..2026-07-24). Family of 4 cross-sectional SVR signals all fail the deflated bar t>=2.96 (best |t|=2.24). Conditional risk measure is loud, most-shorted minus least-shorted = +220.4 bps/mo over 9 worst months (NW t=5.34), but survivorship-biased (surviving squeezes, not collapses) and small-sample. A risk measure, not a signal; mirrors the 13F crowding study. Tested and shelved.",
    "status": "rejected",
    "about": "FINRA short-volume positioning (free, orthogonal)",
    "tested": "2026-07-26"
@@ -8312,7 +8304,7 @@
   {
    "claim": "End-of-quarter window-dressing effect (Altucher #12): returns around quarter turns, equal-weight universe",
    "stage": "pipeline",
-   "reason": "Quarter-end spread +5.87 bps/day, gross +0.89%/yr, NW t=0.83 \u2014 not significant against the deflated 3.03 bar. Tested and shelved.",
+   "reason": "Quarter-end spread +5.87 bps/day, gross +0.89%/yr, NW t=0.83, not significant against the deflated 3.03 bar. Tested and shelved.",
    "status": "rejected",
    "about": "Altucher calendar/flow family (non-price market-timing)",
    "tested": "2026-07-26"
@@ -8336,7 +8328,7 @@
   {
    "claim": "Pre-holiday effect (Altucher / Ariel 1990): last trading day before a market holiday, equal-weight universe",
    "stage": "pipeline",
-   "reason": "Pre-holiday days average +14.82 bps vs the rest, a real magnitude \u2014 but only ~3% of days: gross +1.33%/yr at NW t=2.11, below even the naive 2.5 bar and well under the family-deflated 3.03. Underpowered, tested and shelved.",
+   "reason": "Pre-holiday days average +14.82 bps vs the rest, a real magnitude, but only ~3% of days: gross +1.33%/yr at NW t=2.11, below even the naive 2.5 bar and well under the family-deflated 3.03. Underpowered, tested and shelved.",
    "status": "rejected",
    "about": "Altucher calendar/flow family (non-price market-timing)",
    "tested": "2026-07-26"
@@ -8550,7 +8542,7 @@
    "tested": "2026-07-24"
   },
   {
-   "claim": "The index effect is dead, officially: S&P 500 additions no longer earn announcement-to-inclusion abnormal returns (Greenwood-Sammon), yet index-rebalancing desks reportedly print \u2014 test where the residual edge migrated",
+   "claim": "The index effect is dead, officially: S&P 500 additions no longer earn announcement-to-inclusion abnormal returns (Greenwood-Sammon), yet index-rebalancing desks reportedly print, test where the residual edge migrated",
    "stage": "validation",
    "reason": "index effect confirmed dead in the panel era: post-effective CARs are statistical zero in all three eras (2005-14: -97bps t=-0.8; 2015-19: +1bp t=0.0; 2020+: -35bps t=-0.2); the only above-Bonferroni window (+170bps pre-effective 2020+, t=2.43) is announcement-runup contamination by construction and still fails the museum bar; deletions untestable (n=11 of 383 in panel - survivorship cap declared). Consistent with Greenwood-Sammon's disappearing index effect.",
    "status": "rejected",
@@ -8560,7 +8552,7 @@
   {
    "claim": "Asness equal-risk benchmark: inverse-volatility weighting of the 7Twelve 12-ETF sleeve beats its equal-weight version and 60/40 SPY/AGG",
    "stage": "validation",
-   "reason": "inverse-vol 7Twelve: -4.00%/yr vs equal-weight (t=-1.63), -6.59%/yr vs 60/40 (t=-3.58) \u2014 risk-weighting was not the missing ingredient either",
+   "reason": "inverse-vol 7Twelve: -4.00%/yr vs equal-weight (t=-1.63), -6.59%/yr vs 60/40 (t=-3.58), risk-weighting was not the missing ingredient either",
    "status": "rejected",
    "about": "Cliff Asness's argument (via Busca podcast): weighting by inverse volatility is the benchmark no optimizer reliably beats. Equal-weight 7Twelve just died; this asks whether risk-weighting, not asset count, was the missing ingredient.",
    "tested": "2026-07-23"
@@ -8592,7 +8584,7 @@
   {
    "claim": "Consumer-credit deterioration predicts consumer-finance equity underperformance: rising card delinquency rates (FRED DRCCLACBS, release-date aligned) lead relative returns of consumer lenders vs market (KKR JD stress-scenario translation)",
    "stage": "validation",
-   "reason": "rising-vs-falling delinquency: -1.2pct/qtr relative, t=-0.51 on 87 quarters \u2014 declared-underpowered test, honest inconclusive",
+   "reason": "rising-vs-falling delinquency: -1.2pct/qtr relative, t=-0.51 on 87 quarters, declared-underpowered test, honest inconclusive",
    "status": "rejected",
    "about": "Watches Americans falling behind on credit cards and bets the lenders' stocks feel it after the data drops.",
    "tested": "2026-07-21"
@@ -8600,17 +8592,17 @@
   {
    "claim": "7Twelve multi-asset equal-weight (Israelsen 2010) beats 60/40 and SPY on geometric growth and drawdown via cross-asset-class breadth",
    "stage": "validation",
-   "reason": "7Twelve vs 60/40: CAGR diff -2.51%/yr, t=-1.82 \u2014 cross-asset equal weight did not beat the boring benchmark on this sample",
+   "reason": "7Twelve vs 60/40: CAGR diff -2.51%/yr, t=-1.82, cross-asset equal weight did not beat the boring benchmark on this sample",
    "status": "rejected",
    "about": "Splits money equally across twelve funds in seven asset classes, betting that true breadth lives across asset classes, not across more stocks.",
    "tested": "2026-07-21"
   },
   {
-   "claim": "Sunshine effect replication (Hirshleifer-Shumway JF 2003): morning cloud cover in New York predicts daily index returns \u2014 the classic behavioral claim, retested 2005-2026 under modern gates",
+   "claim": "Sunshine effect replication (Hirshleifer-Shumway JF 2003): morning cloud cover in New York predicts daily index returns, the classic behavioral claim, retested 2005-2026 under modern gates",
    "stage": "validation",
-   "reason": "gloom-day effect -1.2bps/day, t=-0.34 (PRCP>0 (precipitation day)) \u2014 the famous mood effect does not clear modern gates on 2005-2026 data",
+   "reason": "gloom-day effect -1.2bps/day, t=-0.34 (PRCP>0 (precipitation day)), the famous mood effect does not clear modern gates on 2005-2026 data",
    "status": "rejected",
-   "about": "Tests the famous claim that traders buy more on sunny mornings in New York \u2014 mood as a market force.",
+   "about": "Tests the famous claim that traders buy more on sunny mornings in New York, mood as a market force.",
    "tested": "2026-07-21"
   },
   {
@@ -8854,15 +8846,15 @@
    "tested": "2026-07-14"
   },
   {
-   "claim": "Flight-to-safety nonlinearity (Adrian-Crump-Vogt JF 2019): 1m forward stock returns RISE with lagged VIX while Treasury returns FALL \u2014 replication on SPY/TLT 2012-2026 with post-publication subsample",
+   "claim": "Flight-to-safety nonlinearity (Adrian-Crump-Vogt JF 2019): 1m forward stock returns RISE with lagged VIX while Treasury returns FALL, replication on SPY/TLT 2012-2026 with post-publication subsample",
    "stage": "validation",
-   "reason": "Directionally replicates ACV in AND out of sample \u2014 monotone SPY rise, TLT mirror \u2014 but t=2.25 sits under the 2.5 bar with overlapping-window inference, and far under the 5.0 stressed promotion bar. Verdict: the paper's shape is visible in free data; my sample (2012+) lacks the power their 1990+ sample and sieve estimator had. Graded promising-but-unproven, not vaulted.",
+   "reason": "Directionally replicates ACV in AND out of sample, monotone SPY rise, TLT mirror, but t=2.25 sits under the 2.5 bar with overlapping-window inference, and far under the 5.0 stressed promotion bar. Verdict: the paper's shape is visible in free data; my sample (2012+) lacks the power their 1990+ sample and sieve estimator had. Graded promising-but-unproven, not vaulted.",
    "status": "rejected",
-   "about": "Tests whether scary markets pay stock holders extra while bond prices have already flown to safety \u2014 fear as a priced premium, not just a mood.",
+   "about": "Tests whether scary markets pay stock holders extra while bond prices have already flown to safety, fear as a priced premium, not just a mood.",
    "tested": "2026-07-13"
   },
   {
-   "claim": "Vol-managed SPY (Moreira-Muir 2017): scale exposure by inverse realized variance, cap 2x \u2014 higher Sharpe than buy-and-hold",
+   "claim": "Vol-managed SPY (Moreira-Muir 2017): scale exposure by inverse realized variance, cap 2x, higher Sharpe than buy-and-hold",
    "stage": "validation",
    "reason": "gate t=1.55; promotion needs t>=5.0 (2.5 base + margin-of-safety)",
    "status": "rejected",
@@ -8888,7 +8880,7 @@
   {
    "claim": "A 10-20% time-series-momentum sleeve improves the GEOMETRIC growth and max drawdown of an equity book vs equity-only (crisis-alpha portfolio construction; Moskowitz-Ooi-Pedersen lineage). Distinct from the rejected standalone walk-forward TSMOM family: this claims drag reduction at the PORTFOLIO level, not timing alpha",
    "stage": "validation",
-   "reason": "80/20 trend sleeve: CAGR diff -0.06%/yr, t=-0.10 vs bar 2.74 + stressed 2.5 \u2014 did not clear",
+   "reason": "80/20 trend sleeve: CAGR diff -0.06%/yr, t=-0.10 vs bar 2.74 + stressed 2.5, did not clear",
    "status": "rejected",
    "about": "Adds a small trend-following sleeve to a stock portfolio, betting the hedge cheapens crashes enough to speed up long-run compounding.",
    "tested": "2026-07-13"
@@ -8896,7 +8888,7 @@
   {
    "claim": "Tax-loss harvesting adds ~1%/yr after-tax alpha in early years on a direct-indexed S&P portfolio, decaying as embedded gains age (Chaudhuri-Burnham-Lo 2020 replication; the Parametric mechanism)",
    "stage": "validation",
-   "reason": "full-liquidation tax alpha -1.75%/yr, t=-2.34: the pre-tax bleed of sell-the-losers swaps (~180bps/yr) dwarfs the tax credits (~6bps/yr on a no-contribution book). Two honest caveats: (1) survivorship interaction \u2014 on a basket of today's S&P survivors every deep loser recovers by construction, so a rule that exits drawdowns is structurally punished; the measured bleed is an upper bound. (2) single-name correlation replacement is crude vs a tracking-error optimizer \u2014 the implementation IS the product (the Parametric moat). Mechanism not retestable without point-in-time constituents + contribution flows.",
+   "reason": "full-liquidation tax alpha -1.75%/yr, t=-2.34: the pre-tax bleed of sell-the-losers swaps (~180bps/yr) dwarfs the tax credits (~6bps/yr on a no-contribution book). Two honest caveats: (1) survivorship interaction, on a basket of today's S&P survivors every deep loser recovers by construction, so a rule that exits drawdowns is structurally punished; the measured bleed is an upper bound. (2) single-name correlation replacement is crude vs a tracking-error optimizer, the implementation IS the product (the Parametric moat). Mechanism not retestable without point-in-time constituents + contribution flows.",
    "status": "rejected",
    "about": "Holds the index as individual stocks and systematically sells losers to bank tax losses, swapping into similar names to keep tracking the index.",
    "tested": "2026-07-13"
@@ -8930,7 +8922,7 @@
    "stage": "validation",
    "reason": "primary cell: FAIL",
    "status": "rejected",
-   "about": "Tests whether free market-fear gauges forecast worst-case daily stock losses better than standard statistical models.",
+   "about": "Tests whether free market-fear gauges forecast the market's 1-day 5% loss quantile better than standard statistical models.",
    "tested": "2026-07-13"
   },
   {
@@ -8944,7 +8936,7 @@
   {
    "claim": "Dimopoulos Chain v3: shrunk state corrections (GEX x RV cells + term structure + arrival) on a log HAR+VIX+GJR backbone improve 5-day range forecasts (pre-registered spec)",
    "stage": "validation",
-   "reason": "FAIL \u2014 buried, name and all",
+   "reason": "FAIL, buried, name and all",
    "status": "rejected",
    "about": "Tests whether option-dealer positioning and market state improve five-day forecasts of how far the S&P 500 will swing.",
    "tested": "2026-07-13"
@@ -8952,7 +8944,7 @@
   {
    "claim": "Dimopoulos Chain v1: GEX x RV state chain adds next-day range information beyond VIX (OOS, monthly-refit)",
    "stage": "validation",
-   "reason": "margin-of-safety rerun (edge halved vs VIX baseline, original noise) t=2.17 < 2.5 \u2014 edge has no buffer; gate tightened 2026-07-12 (Graham overlay), prior pass was under the old regime",
+   "reason": "margin-of-safety rerun (edge halved vs VIX baseline, original noise) t=2.17 < 2.5, edge has no buffer; gate tightened 2026-07-12 (Graham overlay), prior pass was under the old regime",
    "status": "rejected",
    "about": "Tests whether dealer hedging plus recent choppiness predicts tomorrow's trading range beyond the market's fear gauge.",
    "tested": "2026-07-13"
@@ -9120,7 +9112,7 @@
   {
    "claim": "Dimopoulos Chain v1.1: GEX x RV states add next-day range info beyond the combined HAR+VIX+GARCH baseline (OOS, monthly-refit)",
    "stage": "beyond-full-baseline-oos",
-   "reason": "Passed vs HAR+VIX+plain-GARCH (t_full=2.83) but failed the stricter GJR-augmented baseline (t_full=1.02) in the same-day rerun; duplicate-claim guard prevented overwrite. Demoted 2026-07-10 \u2014 the strictest run is the verdict.",
+   "reason": "Passed vs HAR+VIX+plain-GARCH (t_full=2.83) but failed the stricter GJR-augmented baseline (t_full=1.02) in the same-day rerun; duplicate-claim guard prevented overwrite. Demoted 2026-07-10, the strictest run is the verdict.",
    "status": "rejected",
    "about": "Tests whether dealer-hedging and choppiness states improve on a full battery of standard volatility forecasters.",
    "tested": "2026-07-08"
@@ -9280,7 +9272,7 @@
   {
    "claim": "Illiquid stocks earn a premium (Amihud 2002)",
    "stage": "validation",
-   "reason": "IS/OOS degradation 53% > 30% (IS 1.47 -> OOS 0.69) \u2014 overfitting signature",
+   "reason": "IS/OOS degradation 53% > 30% (IS 1.47 -> OOS 0.69), overfitting signature",
    "status": "rejected",
    "about": "Buys hard-to-trade large stocks whose prices swing on light trading, betting investors earn extra for the hassle.",
    "tested": "2026-07-07",
@@ -9369,7 +9361,7 @@
    "years": "21"
   },
   {
-   "claim": "Stocks with high trend consistency (share of up days) exhibit continuation \u2014 continuous information momentum (Da, Gurun, Warachka 2014 'frog in the pan')",
+   "claim": "Stocks with high trend consistency (share of up days) exhibit continuation, continuous information momentum (Da, Gurun, Warachka 2014 'frog in the pan')",
    "stage": "validation",
    "reason": "Newey-West t=-1.77 < 2.5; bootstrap P(Sharpe<=0)=0.948 > 0.05; in-sample Sharpe -0.34 <= 0",
    "status": "rejected",
@@ -9397,7 +9389,7 @@
   {
    "claim": "1-month short-term reversal predicts returns (Jegadeesh 1990)",
    "stage": "validation",
-   "reason": "Newey-West t=0.58 < 2.5; bootstrap P(Sharpe<=0)=0.286 > 0.05; IS/OOS degradation 71% > 30% (IS 0.17 -> OOS 0.05) \u2014 overfitting signature",
+   "reason": "Newey-West t=0.58 < 2.5; bootstrap P(Sharpe<=0)=0.286 > 0.05; IS/OOS degradation 71% > 30% (IS 0.17 -> OOS 0.05), overfitting signature",
    "status": "rejected",
    "about": "Buys last month's losers and sells its winners, betting crowds overreact and prices snap back.",
    "tested": "2026-07-07",
