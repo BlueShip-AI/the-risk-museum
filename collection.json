@@ -1,11 +1,107 @@
 {
  "museum": "The Risk Museum \u00b7 BlueShip-AI Research",
  "url": "https://theriskmuseum.com/",
- "exported": "2026-12-01",
- "works_tested": 1579,
+ "exported": "2026-12-02",
+ "works_tested": 1591,
  "in_the_vault": 2,
  "license": "CC BY 4.0, reuse with attribution",
  "exhibits": [
+  {
+   "claim": "BRAIN candidate: rank(ts_corr(snt_buzz_ret_fast_d1, implied_volatility_put_1080, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: rank(deferred_local_income_tax_expense / ts_mean(deferred_local_income_tax_expense, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(ts_zscore(anl4_bvps_median, 250), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(ts_zscore(scl12_buzz, 250), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_zscore(common_stock_repurchase_payment, 250))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: group_zscore(ts_delta(debt_repayment_year_three, 120), industry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_corr(deferred_tax_liability_property_plant_equipment, anl4_afv4_div_number, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: -rank(anl4_afv4_cfps_mean / ts_mean(anl4_afv4_cfps_mean, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: -group_rank(ts_zscore(implied_volatility_put_720, 250), sector)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: -group_rank(ts_zscore(antidilutive_securities_excluded_eps, 20), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_corr(anl4_af_cfps_value, returns, 20))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_delta(deferred_federal_income_tax_expense, 10))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-29"
+  },
   {
    "claim": "BRAIN candidate: rank(anl4_cfi_number / ts_mean(anl4_cfi_number, 120))",
    "stage": "brain-checks",
@@ -3643,7 +3739,7 @@
    "stage": "wp48_prereg_decay_test",
    "reason": "wp48 registered test, verdict line 1: Not testable on this panel. spec1 b_gap 0.31 bp t 0.05, inc -17.18 bp t -2.34; spec2 b_gap 5.46 bp t 1.22, inc -10.62 bp t -2.15; binding power 0.029 vs floor 0.8; m_IS 27.59 bp. Lines 1, 2 and 5 are not a failed idea.",
    "status": "rejected",
-   "about": "Registered in docs/research/wp48_bold_take/03_PREREG.md (sha256 in 03_PREREG.sha256). Two looks: A refuter inc t <= -2.5 undeflated; B positive half b_gap t <= -2.7365 at n = 2. Data: state/jkp monthly vw_cap zip f766aa2c and factor_details 4c579e4d, nothing else. Sample 141 factors with pub_year > is_end; windows IS, GAP, POST by calendar year, publication year a dead band, PRE months excluded. OLS with factor FE, SE clustered by month and factor; calendar-month FE as declared robustness. Power: 0.32 x pooled IS mean on POST, 1000 twelve-month block bootstraps, floor from out/owner_decisions.json. Gross, no cost model, capped VW, modern reconstruction. Derived coefficients only under CC BY-NC 4.0.",
+   "about": "Do trading edges fade at publication or earlier? Untestable here.",
    "tested": "2026-10-21"
   },
   {
@@ -5323,7 +5419,7 @@
    "stage": "4",
    "reason": "Newey-West t=0.61 < 3.23 (base 2.5, family n=10); bootstrap P(Sharpe<=0)=0.2412 > 0.005 (base 0.05, family n=10); margin-of-safety rerun (gross halved, costs doubled) t=-0.27 < 2.5, edge has no buffer; IS/OOS degradation 107% > 30% (IS 0.52 -> OOS -0.04), overfitting signature",
    "status": "rejected",
-   "about": "AQR's economic-trend inflation theme (p21) moved from asset-class timing into the U.S. industry cross-section: does a rising inflation trend favour high-inflation-beta industries beyond their unconditional spread?",
+   "about": "Inflation-hedging industries gained no reliable extra edge when inflation rose.",
    "tested": "2026-09-30"
   },
   {
@@ -7299,7 +7395,7 @@
    "stage": "no-promotion-claim",
    "reason": "Measurement exhibit by design: the episode count cannot clear the deflated, cost-stressed bar. Filed so the quantity and its limits are on the record.",
    "status": "rejected",
-   "about": "13F shadow of equity held on swap, via dealer entities with no asset-management arm",
+   "about": "Measuring Archegos-style swap bets in bank filings, kept as a record",
    "tested": "2026-08-23"
   },
   {
@@ -7491,7 +7587,7 @@
    "stage": "validation",
    "reason": "Newey-West t=-3.07 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.9992 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-3.16 < 2.5, edge has no buffer; in-sample Sharpe -0.40 <= 0; critic addendum (2026-08-15): what died here is a concentrated, event-type-contaminated book, not a clean measurement of acquirer drift, 970 events under v1 filters (688 survive v2 fresh-signing filters), top-heavy concurrency, lifecycle recurrences allowed by the 30d dedup; fix ET cutoff, entry timing, dedup, and add concentration exhibits before this family reopens",
    "status": "rejected",
-   "about": "Event set: Item 1.01 8-Ks whose body matches agreement-and-plan-of-merger, deterministic keyword filter, no model judgment. Point-in-time entry at the first close after acceptance datetime. One declared window, 20 trading days, long acquirer hedged short SPY, engine costs. Honesty: this is the ACQUIRER side only; the classic deal-spread trade needs target prices and targets delist, so the target-side study is declared blocked on the delisted-price vein, second in the constraint audit elevation order. Survivor panel biases the acquirer sample toward firms that stayed large, stated.",
+   "about": "Acquirers lagged the market after merger deals, in a flawed test.",
    "tested": "2026-08-15"
   },
   {
@@ -7507,7 +7603,7 @@
    "stage": "validation",
    "reason": "Newey-West t=0.89 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.1933 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-1.28 < 2.5, edge has no buffer; IS/OOS degradation 143% > 30% (IS 0.57 -> OOS -0.25), overfitting signature",
    "status": "rejected",
-   "about": "Data: N-PORT net assets are public quarterly from late 2019, so the sample starts there, which also bypasses the v1 cache defect of zero-volume SOXS and TECS days before 2019. Intra-quarter assets scaled by fund NAV return, ignoring flows within the quarter, a declared approximation. v1 died of cost-death on a real gross effect with the proxy shown to be a volatility filter; this look isolates the assets variable.",
+   "about": "Trading against leveraged funds again, sized from SEC filings, still failed.",
    "tested": "2026-08-14"
   },
   {
@@ -7515,7 +7611,7 @@
    "stage": "validation",
    "reason": "Newey-West t=-0.03 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.5333 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-3.14 < 2.5, edge has no buffer; IS/OOS degradation 701% > 30% (IS 0.01 -> OOS -0.03), overfitting signature [Critic addendum, 14 Aug 2026: cost-death, not no-effect. Gross +7.5%/yr (diagnostic t=2.02, IS/OOS stable) against 7.53%/yr of trading costs; breakeven one-way cost 4.96bps vs 5.0bps charged. The AUM-proxy filter added nothing beyond a plain big-move filter, so the MS QDS AUM variable remains untested; a second look must change the variable, not the costume.]",
    "status": "rejected",
-   "about": "Needs a levered_etf_lab runner: fetch ~12 major levered/inverse ETF price and volume series via the existing Yahoo path (TQQQ SQQQ SOXL SOXS UPRO SPXU SSO SDS QLD QID TECL TECS), construct signed pressure per underlier as (L squared minus L) times AUM-proxy times daily return, test next-day reversal event-study style with the engine standard stats. v1 AUM proxy is fund dollar volume, declared as a proxy; historical AUM acquisition is the upgrade path. Index-level, few assets, so research-lane not cross-sectional. Untested family, first look.",
+   "about": "Costs Ate a Leveraged Fund Bet That Mostly Faded Big Moves",
    "tested": "2026-08-14"
   },
   {
@@ -7627,7 +7723,7 @@
    "stage": "validation",
    "reason": "Newey-West t=-0.86 < 3.03 (base 2.5, family n=5); bootstrap P(Sharpe<=0)=0.8183 > 0.01 (base 0.05, family n=5); margin-of-safety rerun (gross halved, costs doubled) t=-1.62 < 2.5, edge has no buffer; in-sample Sharpe -0.34 <= 0",
    "status": "rejected",
-   "about": "The uncontaminated version of the slow-spread look. Judged after the headline variant, n=5 at judge time.",
+   "about": "Retested cleanly, slow-closing pairs earned about zero even before costs.",
    "tested": "2026-08-11"
   },
   {
@@ -7635,7 +7731,7 @@
    "stage": "validation",
    "reason": "Newey-West t=-0.56 < 3.03 (base 2.5, family n=5); bootstrap P(Sharpe<=0)=0.7414 > 0.01 (base 0.05, family n=5); margin-of-safety rerun (gross halved, costs doubled) t=-1.78 < 2.5, edge has no buffer; in-sample Sharpe -0.18 <= 0",
    "status": "rejected",
-   "about": "The critic-prescribed fair test after three cross-sectional conversions died. Survivorship inflates convergence for pairs specifically, so any pass is an upper bound. Judged at the family-deflated bar, n=4 at judge time.",
+   "about": "On large stocks, textbook pairs trading costs about twice its gain.",
    "tested": "2026-08-11"
   },
   {
@@ -7643,7 +7739,7 @@
    "stage": "validation",
    "reason": "Newey-West t=0.42 < 2.87 (base 2.5, family n=3); bootstrap P(Sharpe<=0)=0.3825 > 0.01667 (base 0.05, family n=3); margin-of-safety rerun (gross halved, costs doubled) t=-1.24 < 2.5, edge has no buffer; IS/OOS degradation 213% > 30% (IS 0.26 -> OOS -0.29), overfitting signature",
    "status": "rejected",
-   "about": "Vidyamurthy common trends, one factor deep. Tests whether purifying the spread rescues the signal or whether the information is simply not there.",
+   "about": "Stripping out market swings did not make stock twins tradable.",
    "tested": "2026-08-11",
    "sharpe": 0.087,
    "dd": -0.1462,
@@ -7656,7 +7752,7 @@
    "stage": "validation",
    "reason": "Newey-West t=0.47 < 2.74 (base 2.5, family n=2); bootstrap P(Sharpe<=0)=0.3692 > 0.025 (base 0.05, family n=2); margin-of-safety rerun (gross halved, costs doubled) t=-0.65 < 2.5, edge has no buffer; IS/OOS degradation 223% > 30% (IS 0.29 -> OOS -0.35), overfitting signature",
    "status": "rejected",
-   "about": "The genuinely new look in the family: the one-day-delay result inverted into a selection filter. If this fails too, the daily-bar pairs lane closes with receipts.",
+   "about": "A flawed first test of slow-closing pairs proved nothing either way.",
    "tested": "2026-08-11",
    "sharpe": 0.104,
    "dd": -0.2549,
@@ -7669,7 +7765,7 @@
    "stage": "validation",
    "reason": "Newey-West t=0.22 < 2.50 (base 2.5, family n=1); bootstrap P(Sharpe<=0)=0.4616 > 0.05 (base 0.05, family n=1); margin-of-safety rerun (gross halved, costs doubled) t=-1.23 < 2.5, edge has no buffer; IS/OOS degradation 277% > 30% (IS 0.28 -> OOS -0.49), overfitting signature",
    "status": "rejected",
-   "about": "Baseline and control for the family, on large-cap survivors. Survivorship bias inflates convergence for pairs specifically, both twins survived by construction, so any pass here is an upper bound and must say so.",
+   "about": "As predicted, buying the lagging twin was too weak to trade.",
    "tested": "2026-08-11",
    "sharpe": 0.047,
    "dd": -0.1931,
@@ -8386,7 +8482,7 @@
    "stage": "4",
    "reason": "reversal (tradeable) leg fails the gates: margin-of-safety rerun (gross halved, costs doubled) t=1.85 < 2.5, edge has no buffer",
    "status": "rejected",
-   "about": "Table 8.1 row 3: income funds forced to sell on a dividend cut may push price below fair value, creating a reversal. Testable event study; needs a dividend-action date harvest.",
+   "about": "Buying stocks after dividend cuts did not survive a stress test.",
    "tested": "2026-07-28"
   },
   {
@@ -8450,7 +8546,7 @@
    "stage": "pipeline",
    "reason": "Fama-MacBeth on 5,170 dates (348 names/date). Controlling for each other, momentum is NOT priced (t=1.22) and illiquidity is not either over the full history (t=1.26). Short-term reversal is the strongest price characteristic (t=3.29, +3.9%/yr GROSS), with a size effect (t=-2.86) and a volatility premium (t=2.78). This independently reproduces the Alpha158 verdict by a different method: the cross-section is short-term reversal in disguise, and reversal is precisely what the cost-stress book destroys. In the FINRA window the short-volume ratio carries the right sign (heavily shorted underperform) but is insignificant (t=-1.42, and -0.52 against price controls). Gross, before costs; no promotion.",
    "status": "rejected",
-   "about": "cross-sectional panel regression, all characteristics at once",
+   "about": "Tested together, momentum falls short and recent losers bounce before costs.",
    "tested": "2026-07-26"
   },
   {
@@ -8458,7 +8554,7 @@
    "stage": "pipeline",
    "reason": "14,155 EDGAR 10-Q/10-K filings, 406 names. A year-over-year cosine text-change measure is methodology-sensitive and does NOT replicate Lazy Prices here: cleaned and seasonally controlled it is significant but OPPOSITE-signed (biggest changers slightly outperformed, low-minus-high -1.97%/qtr, |t|=2.55) and well below the stressed promotion bar (~raw t>=5). Most likely a survivorship artifact -- the informative short leg (changers heading for trouble) is delisted out of a current-constituents panel. A clean test needs survivorship-free data (CRSP). Tested and shelved; the vault holds at two.",
    "status": "rejected",
-   "about": "EDGAR filing-language change (forensic text, orthogonal)",
+   "about": "Rewritten company filings did not foretell weaker stocks here.",
    "tested": "2026-07-26"
   },
   {
@@ -8474,7 +8570,7 @@
    "stage": "pipeline",
    "reason": "Concentration is a real descriptive regime, EW lags CW -3.3%/yr when top-heavy vs -0.75%/yr when broad, but the regime-timed EW/CW tilt earns -1.28%/yr at NW t=-0.68 (bar 2.5), fails. A real regime, not a tradable signal; mirrors the gold result. Tested, shelved.",
    "status": "rejected",
-   "about": "market concentration / breadth regime (topical macro)",
+   "about": "A top-heavy market is a real pattern, not a trade.",
    "tested": "2026-07-26"
   },
   {
@@ -8482,7 +8578,7 @@
    "stage": "pipeline",
    "reason": "Gold returned more in the positive stock-bond-correlation regime (19.3%/yr vs 9.8%), but its 60/40 vol-reduction is regime-invariant (~0.4-0.6%, slightly better when bonds hedge), and the regime-timed overlay earns -3.86%/yr at NW t=-1.04 (bar 2.5) -- fails. Gold is a real diversifier, not a tradable regime signal. Tested and shelved.",
    "status": "rejected",
-   "about": "gold as a conditional diversifier (macro/regime)",
+   "about": "Gold helps steady a portfolio, but timing it did not pay.",
    "tested": "2026-07-26"
   },
   {
@@ -8490,7 +8586,7 @@
    "stage": "pipeline",
    "reason": "Free FINRA short-volume panel (2006 days x 406 names, 2017-12-29..2026-07-24). Family of 4 cross-sectional SVR signals all fail the deflated bar t>=2.96 (best |t|=2.24). Conditional risk measure is loud, most-shorted minus least-shorted = +220.4 bps/mo over 9 worst months (NW t=5.34), but survivorship-biased (surviving squeezes, not collapses) and small-sample. A risk measure, not a signal; mirrors the 13F crowding study. Tested and shelved.",
    "status": "rejected",
-   "about": "FINRA short-volume positioning (free, orthogonal)",
+   "about": "Heavy short selling did not reliably pick the losers.",
    "tested": "2026-07-26"
   },
   {
@@ -8498,7 +8594,7 @@
    "stage": "pipeline",
    "reason": "Quarter-end spread +5.87 bps/day, gross +0.89%/yr, NW t=0.83, not significant against the deflated 3.03 bar. Tested and shelved.",
    "status": "rejected",
-   "about": "Altucher calendar/flow family (non-price market-timing)",
+   "about": "The quarter-end bump was too faint to tell from noise.",
    "tested": "2026-07-26"
   },
   {
@@ -8506,7 +8602,7 @@
    "stage": "pipeline",
    "reason": "Expiry week underperforms mildly (4.62 bps/day, gross 2.09%/yr) at only NW t=-1.19; no gate-clearing edge either direction. Tested and shelved.",
    "status": "rejected",
-   "about": "Altucher calendar/flow family (non-price market-timing)",
+   "about": "Options expiry week showed no reliable edge either way.",
    "tested": "2026-07-26"
   },
   {
@@ -8514,7 +8610,7 @@
    "stage": "pipeline",
    "reason": "Weekend effect has decayed: Mondays underperform by ~6.62 bps/day but only at NW t=-1.35 gross, it reverses post-2013 (subperiod t 0.99->1.19->1.29->-0.22), and twice-weekly rebalancing costs (~4.71%/yr) swamp the ~2.54%/yr gross. A loud -3.86 in the raw run was a cost-drift artifact. Tested and shelved.",
    "status": "rejected",
-   "about": "Altucher calendar/flow family (non-price market-timing)",
+   "about": "The Monday slump has faded, and trading costs swamp it.",
    "tested": "2026-07-26"
   },
   {
@@ -8522,7 +8618,7 @@
    "stage": "pipeline",
    "reason": "Pre-holiday days average +14.82 bps vs the rest, a real magnitude, but only ~3% of days: gross +1.33%/yr at NW t=2.11, below even the naive 2.5 bar and well under the family-deflated 3.03. Underpowered, tested and shelved.",
    "status": "rejected",
-   "about": "Altucher calendar/flow family (non-price market-timing)",
+   "about": "Days before holidays averaged higher, but too few to prove.",
    "tested": "2026-07-26"
   },
   {
