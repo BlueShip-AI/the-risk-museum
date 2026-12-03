@@ -1,11 +1,91 @@
 {
  "museum": "The Risk Museum \u00b7 BlueShip-AI Research",
  "url": "https://theriskmuseum.com/",
- "exported": "2026-12-02",
- "works_tested": 1591,
+ "exported": "2026-12-03",
+ "works_tested": 1603,
  "in_the_vault": 2,
  "license": "CC BY 4.0, reuse with attribution",
  "exhibits": [
+  {
+   "claim": "BRAIN candidate: -rank(equipment_maximum_useful_life / ts_mean(equipment_maximum_useful_life, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(common_stock_buyback_payments / ts_mean(common_stock_buyback_payments, 120), industry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(zscore(anl4_afv4_div_number) - zscore(current_foreign_tax_expense_value), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_rank(fnd6_cshr, 250))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(implied_volatility_mean_skew_120 / ts_mean(implied_volatility_mean_skew_120, 120), industry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_zscore(equipment_maximum_useful_life, 250))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: rank(anl4_af_div_value / ts_mean(anl4_af_div_value, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: rank(zscore(debt_repayments_total_2) - zscore(credit_facility_outstanding_amount))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "BRAIN candidate: -group_rank(ts_zscore(anl4_afv4_div_median, 20), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-11-30"
+  },
+  {
+   "claim": "Crowded-exit risk: stocks with high hedge-fund ownership overlap (13F-derived, point-in-time by filing date) underperform specifically during vol-spike windows, the pod-liquidation cascade priced as a conditional factor (Young&Calculated pod-contagion mechanism; Patterson/DESCO lenses as priors)",
+   "stage": "validation",
+   "reason": "comovement diff +0.008 (t=3.52), stress spread -95bps (t=-2.40, n=15), neither claim clears the deflated stressed bar",
+   "status": "rejected",
+   "about": "Bets that stocks owned by the same many hedge funds get hit hardest when those funds all rush the exit at once.",
+   "tested": "2026-11-29"
+  },
   {
    "claim": "BRAIN candidate: rank(ts_corr(snt_buzz_ret_fast_d1, implied_volatility_put_1080, 120))",
    "stage": "brain-checks",
