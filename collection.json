@@ -1,11 +1,107 @@
 {
  "museum": "The Risk Museum \u00b7 BlueShip-AI Research",
  "url": "https://theriskmuseum.com/",
- "exported": "2026-12-03",
- "works_tested": 1603,
+ "exported": "2026-12-04",
+ "works_tested": 1615,
  "in_the_vault": 2,
  "license": "CC BY 4.0, reuse with attribution",
  "exhibits": [
+  {
+   "claim": "BRAIN candidate: group_rank(zscore(rel_num_cust) - zscore(historical_volatility_150), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(zscore(diluted_shares_outstanding_adjustment) - zscore(deferred_tax_assets_compensation_benefits), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: -rank(ts_zscore(debt_issuance_proceeds, 250))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: rank(zscore(pv13_revere_country) - zscore(fnd6_dd))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_delta(anl4_afv4_cfps_median, 60))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_rank(fair_value_derivative_liabilities, 250))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: rank(zscore(implied_volatility_mean_skew_270) - zscore(implied_volatility_mean_1080))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_zscore(snt_buzz_fast_d1, 250))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: -group_rank(ts_zscore(implied_volatility_mean_skew_90, 250), sector)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: -group_rank(ts_zscore(parkinson_volatility_60, 20), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_delta(fnd6_cptnewqv1300_req, 10))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
+  {
+   "claim": "BRAIN candidate: -rank(ts_delta(debt_repayment_year_three, 5))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-01"
+  },
   {
    "claim": "BRAIN candidate: -rank(equipment_maximum_useful_life / ts_mean(equipment_maximum_useful_life, 120))",
    "stage": "brain-checks",
@@ -8950,9 +9046,9 @@
    "tested": "2026-07-21"
   },
   {
-   "claim": "Consumer-credit deterioration predicts consumer-finance equity underperformance: rising card delinquency rates (FRED DRCCLACBS, release-date aligned) lead relative returns of consumer lenders vs market (KKR JD stress-scenario translation)",
+   "claim": "Consumer-credit deterioration predicts consumer-finance equity underperformance: rising card delinquency rates (FRED DRCCLACBS; corrected 4 Dec 2026: the July test paired each quarter with its own return, before the data was released) lead relative returns of consumer lenders vs market (KKR JD stress-scenario translation)",
    "stage": "validation",
-   "reason": "rising-vs-falling delinquency: -1.2pct/qtr relative, t=-0.51 on 87 quarters, declared-underpowered test, honest inconclusive",
+   "reason": "rising-vs-falling delinquency: -1.2pct/qtr relative, t=-0.51 on 87 quarters, declared-underpowered test, honest inconclusive. Correction, 4 Dec 2026: the test was not release-date aligned. It paired each quarter's delinquency with the same quarter's return, before the data was released. Re-run with a two-quarter lag, after release: +2.24pct/qtr, t=0.96 on 88 quarters. Still inconclusive; verdict unchanged",
    "status": "rejected",
    "about": "Watches Americans falling behind on credit cards and bets the lenders' stocks feel it after the data drops.",
    "tested": "2026-07-21"
