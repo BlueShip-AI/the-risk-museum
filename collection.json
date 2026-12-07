@@ -1,11 +1,107 @@
 {
  "museum": "The Risk Museum \u00b7 BlueShip-AI Research",
  "url": "https://theriskmuseum.com/",
- "exported": "2026-12-06",
- "works_tested": 1639,
+ "exported": "2026-12-07",
+ "works_tested": 1651,
  "in_the_vault": 2,
  "license": "CC BY 4.0, reuse with attribution",
  "exhibits": [
+  {
+   "claim": "BRAIN candidate: -rank(winsorize(ts_zscore(adj_net_income_median, 500), std=4))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(ts_zscore(fnd6_fato, 250), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(ts_zscore(historical_volatility_60, 250), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: -rank(ts_zscore(implied_volatility_mean_skew_90, 250))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: group_rank(ts_zscore(anl4_bvps_mean, 250), subindustry)",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_corr(pv13_ompetitorgraphrank_hub_rank, implied_volatility_mean_skew_120, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: rank(fnd6_fate / ts_mean(fnd6_fate, 120))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_delta(diluted_shares_outstanding_adjustment, 60))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: -rank(winsorize(ts_zscore(anl4_afv4_div_high, 500), std=4))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_delta(anl4_afv4_cfps_number, 10))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_delta(actual_sales_value_annual, 10))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
+  {
+   "claim": "BRAIN candidate: rank(ts_delta(diluted_shares_outstanding_adjustment, 10))",
+   "stage": "brain-checks",
+   "reason": "LOW_SHARPE, LOW_FITNESS, CONCENTRATED_WEIGHT, LOW_SUB_UNIVERSE_SHARPE, SELF_CORRELATION",
+   "status": "rejected",
+   "about": "",
+   "tested": "2026-12-04"
+  },
   {
    "claim": "BRAIN candidate: rank(ts_zscore(anl4_capex_number, 250))",
    "stage": "brain-checks",
